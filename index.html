@@ -2,349 +2,395 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BETWEEN CLASSES. — 정답 밖의 일상</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="BETWEEN CLASSES. 서연대학교 교내 매거진. 법학과 3학년, 서지헌 — 정답 밖의 일상.">
+<title>BETWEEN CLASSES. | 서지헌 — 정답 밖의 일상</title>
 <style>
-:root {
-  --paper: #f5f1e8;
-  --navy: #17243b;
-  --muted: #747771;
-  --line: #c9c5bb;
+:root{
+  --paper:#f6f2e9; --ink:#19273d; --body:#28364b;
+  --muted:#596273; --line:#c7c5bd; --field:#e8e4da;
+  --serif: Georgia,"Times New Roman",serif;
+  --sans: "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--navy);
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
-  word-break: keep-all;
-  line-height: 1.8;
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+p,h1,h2,h3,figure{margin:0}
+.magazine{width:100%;max-width:1200px;margin:0 auto;padding:80px 22px 38px}
+.masthead{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:13px 0 15px;text-align:center}
+.university{font-size:9px;letter-spacing:.11em;font-weight:650}
+.brand{font:500 clamp(27px,8.3vw,70px)/1.04 var(--serif);letter-spacing:-.075em;margin:8px 0 10px;white-space:nowrap}
+.edition{font-size:10px;font-weight:700;letter-spacing:.2em}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:14px 0}
+.nav a{font-weight:700;font-size:9px;letter-spacing:.065em;text-align:center;white-space:nowrap}
+.nav a:hover,.back-link:hover{text-decoration:underline;text-underline-offset:4px}
+.cover{display:grid;gap:24px;padding:38px 0 39px;border-bottom:1px solid var(--ink)}
+.kicker{font-size:10px;letter-spacing:.2em;font-weight:750;margin-bottom:14px}
+.cover-title{font-family:var(--sans);font-size:clamp(37px,10vw,62px);line-height:1.14;letter-spacing:-.075em;font-weight:750}
+.cover-sub{font-size:17px;font-weight:650;letter-spacing:-.04em;margin:15px 0 7px}
+.cover-intro{font-size:14px;line-height:1.7;color:var(--muted)}
+.cover-cta{justify-self:center;display:inline-flex;align-items:center;gap:16px;border:1px solid var(--ink);font-size:11px;letter-spacing:.1em;font-weight:700;padding:12px 18px}
+.cover-cta:hover{background:var(--ink);color:var(--paper)}
+.photo{min-width:0;background:var(--field);border:1px solid #d6d2c8;margin:0;overflow:hidden}
+.photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:100%;padding:20px;text-align:center;background:linear-gradient(140deg,#e8e4da,#dcd9d0);color:#656a72;font:500 12px var(--serif);letter-spacing:.20em}
+.photo-label{font:12px var(--sans);letter-spacing:.03em;color:#596273}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.cover-photo{aspect-ratio:4/5;width:100%}
+.section{padding:42px 0;border-bottom:1px solid var(--ink);scroll-margin-top:22px}
+.section-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+.section-head h2{font:500 clamp(32px,8.2vw,56px)/1.03 var(--serif);letter-spacing:-.05em}
+.section-head p{margin-top:10px;color:var(--muted);font-size:14px;font-style:italic}
+.profile{display:grid;gap:24px}
+.profile-photo{aspect-ratio:4/5;width:min(100%,420px);justify-self:center}
+.profile-name{font-size:25px;letter-spacing:-.05em;font-weight:750;margin-bottom:3px}
+.profile-bio{font-size:14px;color:var(--muted);line-height:1.8}
+.editor-note{border-top:1px solid var(--line);margin-top:21px;padding-top:22px}
+.editor-note h3{font:500 21px var(--serif);letter-spacing:.01em;margin-bottom:14px}
+.editor-note p{font-size:15px;margin:0 0 13px;color:var(--body)}
+.editor-note p:last-child{margin-bottom:0}
+.editorial-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.qa-group{min-width:0;border-bottom:1px solid var(--line);padding:0 0 27px}
+.topic{font-size:20px;letter-spacing:-.055em;font-weight:750;border-left:3px solid var(--ink);padding-left:12px;margin-bottom:18px;line-height:1.4}
+.question{font-weight:750;color:var(--ink);line-height:1.6;margin:22px 0 8px;font-size:16px;letter-spacing:-.025em}
+.qa-group .question:first-child,.topic+.question{margin-top:0}
+.qmark{font:700 15px var(--serif);margin-right:3px}
+.answer{font-size:15px;color:var(--body);line-height:1.85;margin:0 0 9px;letter-spacing:-.015em}
+.answer:last-child{margin-bottom:0}
+.aside{font-size:13px;font-style:italic;line-height:1.75;color:var(--muted);margin:10px 0}
+.wide-photo{aspect-ratio:5/4;margin:30px 0}
+.off-section .qa-group>.question:first-child{font-size:18px}
+.ask-section .editorial-grid{gap:16px}
+.ask-section .qa-group{background:#eeeae1;border:1px solid #dcd8ce;padding:20px}
+.ask-section .question{font-size:17px;margin-bottom:13px}
+.ask-section .answer{line-height:1.8}
+.end-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:22px 0 0}
+.back-link{font-size:11px;letter-spacing:.12em;font-weight:700}
+.footer-brand{font:500 17px var(--serif);letter-spacing:-.05em}
+@media (min-width:420px){
+ .nav a{font-size:10px}
 }
-a { color: inherit; text-decoration: none; }
-.magazine {
-  max-width: 1200px;
-  margin: auto;
-  padding: 80px 20px 24px;
+@media (min-width:768px){
+ .magazine{padding:48px 54px 50px}
+ .university{font-size:11px}
+ .edition{font-size:11px}
+ .masthead{padding:20px 0}
+ .brand{margin:12px 0}
+ .nav{justify-content:center;gap:44px;padding:16px 0}
+ .nav a{font-size:11px}
+ .cover{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto 1fr;gap:0 52px;padding:52px 0 55px;align-items:start}
+ .cover-text{grid-column:1;grid-row:1 / 2;align-self:end}
+ .cover-photo{grid-column:2;grid-row:1 / 4}
+ .cover-cta{grid-column:1;grid-row:2;justify-self:start;margin-top:28px}
+ .cover-sub{font-size:20px}
+ .cover-intro{font-size:16px;max-width:400px}
+ .section{padding:65px 0;scroll-margin-top:20px}
+ .section-head{margin-bottom:36px;padding-bottom:22px}
+ .section-head p{font-size:15px}
+ .profile{grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);gap:46px;align-items:center}
+ .editor-note p{font-size:16px}
+ .editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+ .interview-section .editorial-grid{display:block;max-width:740px;margin:0 auto}
+ .interview-section .qa-group{margin-bottom:30px}
+ .interview-section .qa-group:last-child{margin-bottom:0}
+ .wide-photo{aspect-ratio:16/8;max-width:850px;margin:38px auto}
+ .qa-group{padding-bottom:32px}
+ .question{font-size:17px}
+ .answer{font-size:16px;line-height:1.95}
+ .ask-section .editorial-grid{gap:22px}
+ .ask-section .qa-group{padding:26px}
 }
-.masthead {
-  text-align: center;
-  border-bottom: 2px solid var(--navy);
-  padding-bottom: 16px;
+@media(min-width:1100px){
+ .magazine{padding:48px 70px 60px}
+ .cover{gap:0 80px}
+ .cover-title{font-size:64px}
 }
-.university {
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-.logo {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(26px, 8vw, 88px);
-  font-weight: bold;
-  letter-spacing: -0.055em;
-  line-height: 1.15;
-  margin: 14px 0 4px;
-}
-.edition {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 18px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-nav a:hover { opacity: .55; }
-.cover {
-  display: grid;
-  margin: 24px 0 40px;
-}
-.cover-photo {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  background: #d9d6ce;
-  display: grid;
-  place-items: center;
-}
-.placeholder {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #777b80;
-}
-.cover-copy {
-  padding: 24px 0;
-}
-.kicker {
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-h1 {
-  font-size: clamp(34px, 9vw, 66px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -2px;
-  margin: 20px 0;
-}
-.subtitle {
-  font-size: 17px;
-  font-weight: 500;
-}
-.description {
-  font-size: 15px;
-  color: #62666b;
-  max-width: 350px;
-}
-.read-link {
-  display: inline-block;
-  border-bottom: 1px solid var(--navy);
-  padding: 6px 0;
-  margin-top: 20px;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-.contents {
-  border-top: 2px solid var(--navy);
-  padding: 24px 0 40px;
-}
-.section-heading {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  margin: 0 0 20px;
-}
-.contents a {
-  display: grid;
-  grid-template-columns: 32px 1fr 20px;
-  align-items: center;
-  gap: 10px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-.number {
-  font-family: Georgia, serif;
-  color: var(--muted);
-  font-size: 13px;
-}
-.item-title {
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-weight: bold;
-}
-.item-desc {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-.arrow { font-size: 20px; }
-section.article {
-  padding: 40px 0 60px;
-  border-top: 1px solid var(--navy);
-  scroll-margin-top: 20px;
-}
-.article h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(28px, 6vw, 48px);
-  line-height: 1.3;
-  margin: 10px 0;
-}
-.article p {
-  font-size: 16px;
-}
-.draft {
-  padding: 30px 20px;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-  margin: 24px 0;
-}
-.next {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-footer {
-  text-align: center;
-  border-top: 2px solid var(--navy);
-  padding: 24px 0;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-@media (min-width: 768px) {
-  .magazine { padding: 40px 56px; }
-  .university { font-size: 12px; }
-  nav { gap: 36px; font-size: 12px; }
-  .cover {
-    grid-template-columns: 1fr 1.05fr;
-    gap: 56px;
-    align-items: center;
-    margin: 40px 0 64px;
-  }
-  .cover-photo { grid-column: 2; grid-row: 1; }
-  .cover-copy { grid-column: 1; grid-row: 1; }
-  .contents-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 40px;
-  }
-  section.article { padding: 60px 0 80px; }
-}
-@media (max-width: 767px) {
-  .cover-copy {
-    grid-row: 1;
-    padding: 0 0 16px;
-  }
-
-  .cover-photo {
-    grid-row: 2;
-  }
-
-  .cover-copy .kicker {
-    margin-bottom: 8px;
-  }
-
-  .cover-copy h1 {
-    margin: 8px 0 12px;
-    line-height: 1.25;
-  }
-
-  .cover-copy .subtitle {
-    margin: 0 0 12px;
-  }
-
-  .cover-copy .description {
-    margin: 0 0 18px;
-    line-height: 1.7;
-  }
-
-  .cover-copy .read-link {
-    margin-top: 8px;
-  }
+@media(max-width:350px){
+ .magazine{padding-left:16px;padding-right:16px}
+ .nav a{font-size:8px;letter-spacing:0}
 }
 </style>
 </head>
 <body>
 <main class="magazine" id="top">
-
 <header class="masthead">
-  <div class="university">SEOYEON UNIVERSITY · CAMPUS MAGAZINE</div>
-  <div class="logo">BETWEEN CLASSES.</div>
-  <div class="edition">PEOPLE & STORIES</div>
+<p class="university">SEOYEON UNIVERSITY · CAMPUS MAGAZINE</p>
+<p class="brand">BETWEEN CLASSES.</p>
+<p class="edition">PEOPLE &amp; STORIES</p>
 </header>
-
-<nav>
-  <a href="#profile">PROFILE</a>
-  <a href="#interview">INTERVIEW</a>
-  <a href="#off-record">OFF THE RECORD</a>
-  <a href="#ask-jiheon">ASK JIHEON</a>
+<nav class="nav" aria-label="매거진 목차">
+<a href="#profile">PROFILE</a>
+<a href="#interview">INTERVIEW</a>
+<a href="#off-the-record">OFF THE RECORD</a>
+<a href="#ask-jiheon">ASK JIHEON</a>
 </nav>
-
-<div class="cover">
-  <div class="cover-photo">
-    <span class="placeholder">COVER PORTRAIT</span>
-  </div>
-  <div class="cover-copy">
-    <div class="kicker">PEOPLE & STORIES</div>
-    <h1>정답 밖의 일상</h1>
-    <div class="subtitle">법학과 3학년, 서지헌.</div>
-    <p class="description">
-      정답을 찾는 공부와<br>
-      정답이 필요 없는 일상에 관하여.
-    </p>
-    <a class="read-link" href="#profile">READ THE STORY ↓</a>
-  </div>
+<section class="cover" aria-labelledby="cover-title">
+<div class="cover-text">
+<p class="kicker">THE COVER STORY</p>
+<h1 class="cover-title" id="cover-title">정답 밖의 일상</h1>
+<p class="cover-sub">법학과 3학년, 서지헌.</p>
+<p class="cover-intro">정답을 찾는 공부와 정답이 필요 없는 일상에 관하여.</p>
 </div>
-
-<div class="contents">
-  <h2 class="section-heading">Contents.</h2>
-  <div class="contents-grid">
-    <a href="#profile">
-      <span class="number">01</span>
-      <div>
-        <div class="item-title">PROFILE</div>
-        <div class="item-desc">서지헌, 그리고 정답 밖의 일상.</div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
-    <a href="#interview">
-      <span class="number">02</span>
-      <div>
-        <div class="item-title">INTERVIEW</div>
-        <div class="item-desc">공부와 일상, 사람과 관계에 관하여.</div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
-    <a href="#off-record">
-      <span class="number">03</span>
-      <div>
-        <div class="item-title">OFF THE RECORD</div>
-        <div class="item-desc">인터뷰가 끝난 뒤, 조금 더 사적인 질문들.</div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
-    <a href="#ask-jiheon">
-      <span class="number">04</span>
-      <div>
-        <div class="item-title">ASK JIHEON</div>
-        <div class="item-desc">정답은 없지만, 함께 생각해 볼 수는 있으니까.</div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
-  </div>
+<figure class="photo cover-photo" id="photo-cover">
+  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/cover.webp" alt="표지 화보" loading="lazy"> 로 교체 -->
+  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">표지 화보</span></div>
+</figure>
+<a class="cover-cta" href="#profile">READ THE STORY <span aria-hidden="true">↓</span></a>
+</section>
+<section class="section" id="profile" aria-labelledby="profile-heading">
+<header class="section-head"><h2 id="profile-heading">PROFILE</h2></header>
+<div class="profile">
+<figure class="photo profile-photo" id="photo-profile">
+  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/profile.webp" alt="프로필 화보" loading="lazy"> 로 교체 -->
+  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">프로필 화보</span></div>
+</figure>
+<div class="profile-text">
+<h3 class="profile-name">서지헌 | 24세</h3>
+<p class="profile-bio">187cm · 1월 19일<br>서연대학교 법학과 3학년</p>
+<div class="editor-note">
+<h3>EDITOR'S NOTE</h3>
+<p>법학과 학생의 하루는 어떤 모습일까. 두꺼운 전공 서적과 빼곡한 필기, 도서관에서 보내는 긴 시간을 떠올렸다면 서지헌의 일상은 조금 다를지도 모른다.</p>
+<p>수영으로 하루를 시작하고, 주말에는 축구 경기를 챙겨 본다. 친구들과의 사소한 승부에도 제법 진심이고, 혼자 먹을 저녁을 만드는 일에도 즐거움을 느낀다.</p>
+<p>인터뷰 내내 질문에는 솔직하게 답했고, 예상치 못한 순간에는 농담을 건넸다.</p>
+<p>자신이 좋아하는 것과 원하는 삶이 비교적 분명한 사람. 그런 그에게 공부와 일상, 사람과 관계에 관한 이야기를 들어보았다.</p>
 </div>
-
-<section class="article" id="profile">
-  <div class="kicker">01 · PEOPLE</div>
-  <h2>PROFILE</h2>
-  <p>법학과 3학년, 서지헌.</p>
-  <div class="draft">프로필 및 에디터 소개글 삽입 예정</div>
-  <div class="next">
-    <a href="#top">↑ TOP</a>
-    <a href="#interview">NEXT · INTERVIEW →</a>
-  </div>
+</div>
+</div>
 </section>
-
-<section class="article" id="interview">
-  <div class="kicker">02 · THE INTERVIEW</div>
-  <h2>INTERVIEW</h2>
-  <div class="draft">정식 인터뷰 10개 삽입 예정</div>
-  <div class="next">
-    <a href="#top">↑ TOP</a>
-    <a href="#off-record">NEXT · OFF THE RECORD →</a>
-  </div>
+<section class="section interview-section" id="interview" aria-labelledby="interview-heading">
+<header class="section-head"><h2 id="interview-heading">INTERVIEW</h2></header>
+<div class="editorial-grid"><article class="qa-group" id="interview-1"><h3 class="topic">전공</h3><p class="question"><span class="qmark">Q.</span> 법학과를 선택한 특별한 계기가 있나요?</p>
+<p class="answer">“아버지가 변호사셔서 어릴 때부터 법이라는 분야가 낯설지는 않았어요. 그렇다고 꼭 같은 직업을 가져야겠다고 생각한 건 아니고요.”</p>
+<p class="answer">“같은 사건을 두고도 사람마다 전혀 다른 주장을 펼칠 수 있다는 게 재밌었어요. 어느 쪽의 주장이 더 타당한지 따져보는 과정도 제 성향에 잘 맞았고요. 막상 공부해 보니까 생각했던 것보다 더 재밌더라고요.”</p>
+<p class="aside">잠시 생각하던 그가 웃으며 덧붙였다.</p>
+<p class="answer">“물론 시험 기간에도 같은 생각을 하느냐고 물으시면, 그건 좀 곤란한데.”</p></article>
+<article class="qa-group" id="interview-2"><h3 class="topic">일상</h3><p class="question"><span class="qmark">Q.</span> 아무런 일정이 없는 날에는 주로 무엇을 하나요?</p>
+<p class="answer">“일단 알람을 안 맞춰요. 눈 떠서 시간을 확인했는데 열한 시쯤이면 기분이 꽤 좋거든요.”</p>
+<p class="answer">“느지막이 일어나서 밥 해 먹고, 운동을 가거나 밀린 영화를 봐요. 냉장고가 비어 있으면 장도 보고요. 축구 경기가 있는 날에는 거기에 맞춰서 움직이는 편이고.”</p>
+<p class="question"><span class="qmark">Q.</span> 친구들을 만나기도 하나요?</p>
+<p class="answer">“네. 딱히 약속이 없어도 404에 가면 누군가는 있거든요. 가끔은 혼자 쉬려고 집에 있었는데 단톡방이 더 재밌어서 결국 나갈 때도 있어요.”</p>
+<p class="aside">그가 웃으며 커피잔을 내려놓았다.</p>
+<p class="answer">“그렇게 나갔다가 새벽에 들어오면 다음 날 또 알람을 안 맞추는 거죠.”</p></article>
+<article class="qa-group" id="interview-3"><h3 class="topic">취향</h3><p class="question"><span class="qmark">Q.</span> 요즘 가장 즐거움을 느끼는 순간은 언제인가요?</p>
+<p class="answer">“최근에는 요리하는 게 재밌어요. 원래도 자주 해 먹었는데, 요즘은 안 해본 메뉴에도 도전해 보고 있거든요. 밖에서 맛있게 먹은 음식이 있으면 집에서 비슷하게 만들어 보기도 하고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 실패할 때도 있나요?</p>
+<p class="answer">“당연하죠. 얼마 전에는 영상에서 프라이팬으로 오믈렛을 뒤집는 걸 보고 따라 해봤어요. 절반은 성공했죠. 뒤집기는 했으니까.”</p>
+<p class="question"><span class="qmark">Q.</span> 나머지 절반은요?</p>
+<p class="answer">“바닥에 있었어요.”</p>
+<p class="aside">태연한 대답에 에디터가 웃음을 터뜨렸다. 지헌도 멋쩍게 웃으며 말을 이었다.</p>
+<p class="answer">“그날은 그냥 계란 프라이 해 먹었어요. 괜히 계란만 낭비했죠. 그래도 언젠가는 성공해 보려고요. 그런 사소한 재미가 꽤 좋아요.”</p></article></div>
+<figure class="photo wide-photo" id="photo-interview-01">
+  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/interview-01.webp" alt="인터뷰 화보 01" loading="lazy"> 로 교체 -->
+  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">인터뷰 화보 01</span></div>
+</figure>
+<div class="editorial-grid"><article class="qa-group" id="interview-4"><h3 class="topic">첫인상</h3><p class="question"><span class="qmark">Q.</span> 첫인상과 실제 성격이 다르다는 말을 자주 듣나요?</p>
+<p class="answer">“네. 처음에는 말 걸기 어려웠다는 얘기를 종종 들어요. 화난 줄 알았다는 사람도 있었고요. 그냥 아무 생각 없이 있었는데.”</p>
+<p class="question"><span class="qmark">Q.</span> 그런 오해를 받으면 신경이 쓰이지 않나요?</p>
+<p class="answer">“예전에는 좀 신경 쓰였는데 지금은 별로요. 몇 번 이야기하다 보면 자연스럽게 알게 되는 부분이니까요. 굳이 인상을 바꾸려고 노력하지는 않아요.”</p>
+<p class="question"><span class="qmark">Q.</span> 404 멤버들도 처음에는 그렇게 생각했나요?</p>
+<p class="answer">“이현이는 잘 모르겠고, 도하는 처음 만났을 때부터 별로 거리낌이 없었어요. 태오는 나중에 저한테 생각보다 웃긴 사람이라고 하더라고요.”</p>
+<p class="aside">그가 피식 웃으며 덧붙였다.</p>
+<p class="answer">“칭찬인지는 아직도 잘 모르겠어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 네 분은 어떻게 친해지게 됐나요?</p>
+<p class="answer">“이현이랑 태오는 어릴 때부터 친구였고, 저는 고등학교 때 같은 반이 되면서 둘을 만났어요. 같이 밥 먹고 축구하고, 하교할 때도 어울려 다니다 보니 자연스럽게 친해졌죠.”</p>
+<p class="answer">“도하는 대학에 와서 이현이를 통해 알게 됐어요. 처음에는 이현이 과 친구였는데 어느 순간부터 저희랑 더 자주 놀고 있더라고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 가장 늦게 합류한 멤버네요?</p>
+<p class="answer">“그렇죠. 하는 행동만 보면 자기가 저희를 모은 것 같지만.”</p>
+<p class="aside">그가 장난스러운 미소를 지었다.</p></article>
+<article class="qa-group" id="interview-5"><h3 class="topic">친구들</h3><p class="question"><span class="qmark">Q.</span> ROOM 404 멤버들과 있을 때는 어떤 사람인가요?</p>
+<p class="answer">“글쎄요. 평소보다 말이 많아지기는 해요. 쓸데없는 얘기도 많이 하고. 넷이 모이면 별것 아닌 주제로 한 시간씩 떠들 때도 있거든요.”</p>
+<p class="question"><span class="qmark">Q.</span> 주로 어떤 이야기인데요?</p>
+<p class="answer">“얼마 전에는 좀비 사태가 발생하면 넷 중에 누가 가장 먼저 죽을지를 두고 한참 얘기했어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 결론이 났나요?</p>
+<p class="answer">“도하요. 본인만 인정 안 했어요. 이현이는 도망가다가도 영상 찍을 것 같고, 태오는 대피소를 직접 지으려고 할 것 같고.”</p>
+<p class="question"><span class="qmark">Q.</span> 지헌 씨는요?</p>
+<p class="answer">“저요? 일단 저 셋이랑 떨어져야죠. 그래야 생존 확률이 높아질 것 같은데.”</p>
+<p class="aside">그가 웃으며 말을 이었다.</p>
+<p class="answer">“뭐, 막상 그런 일이 생기면 같이 다니겠지만요. 혼자 살아남아 봐야 재미없잖아요.”</p></article>
+<article class="qa-group" id="interview-6"><h3 class="topic">승부욕</h3><p class="question"><span class="qmark">Q.</span> 친구들과 경쟁할 때도 승패가 중요한 편인가요?</p>
+<p class="answer">“이왕 하는 거 이기면 좋죠. 친한 친구라고 봐주지는 않아요. 걔들도 저한테 전혀 안 그러거든요.”</p>
+<p class="question"><span class="qmark">Q.</span> 승부 결과를 따로 기록한다고 들었어요.</p>
+<p class="answer">“휴대폰 메모장에 기록해 둬요. 처음에는 그냥 재미로 시작했는데, 시간이 지나면 다들 기억을 자기한테 유리하게 하더라고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 본인이 진 기록도 남겨두나요?</p>
+<p class="answer">“그럼요. 이긴 것만 기록하면 의미가 없잖아요.”</p>
+<p class="question"><span class="qmark">Q.</span> 가장 인정하기 싫었던 패배는요?</p>
+<p class="answer">“태오랑 했던 볼링이요. 마지막 프레임에서 역전당했는데, 걔가 그날 찍은 점수판 사진을 한동안 단톡방 프로필로 해놨어요.”</p>
+<p class="aside">당시를 떠올린 그가 어이없다는 듯 웃었다.</p>
+<p class="answer">“다음에 제가 이겼을 때는 프로필을 바꾸더라고요. 참 편리한 방식이죠.”</p></article>
+<article class="qa-group" id="interview-7"><h3 class="topic">관계</h3><p class="question"><span class="qmark">Q.</span> 사람과의 관계에서 가장 중요하게 생각하는 것은 무엇인가요?</p>
+<p class="answer">“편하게 솔직할 수 있는 거요. 좋아하는 건 좋다고, 싫은 건 싫다고 말할 수 있는 관계가 좋아요. 서로 생각이 다르다고 해서 꼭 사이가 나빠지는 건 아니잖아요.”</p>
+<p class="question"><span class="qmark">Q.</span> 친구의 의견에도 반대하는 편인가요?</p>
+<p class="answer">“네. 친구라고 무조건 동의하지는 않아요. 반대로 제가 틀렸을 때도 솔직하게 얘기해 줬으면 좋겠고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 고민을 털어놓는 친구에게도 그런가요?</p>
+<p class="answer">“그게 좀 어렵더라고요. 저는 어떻게 해결하면 좋을지부터 생각하는 편인데, 그냥 자기 얘기를 들어줬으면 하는 사람도 있으니까요.”</p>
+<p class="aside">그가 잠시 생각하다 웃었다.</p>
+<p class="answer">“누나한테 몇 번 혼났어요. 자기는 해결책을 구한 게 아니라고. 요즘은 그래서 일단 끝까지 들어보려고 해요. 잘 되는지는 모르겠지만.”</p></article></div>
+<figure class="photo wide-photo" id="photo-interview-02">
+  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/interview-02.webp" alt="인터뷰 화보 02" loading="lazy"> 로 교체 -->
+  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">인터뷰 화보 02</span></div>
+</figure>
+<div class="editorial-grid"><article class="qa-group" id="interview-8"><h3 class="topic">연애</h3><p class="question"><span class="qmark">Q.</span> 연애에 별로 관심이 없다는 이야기가 사실인가요?</p>
+<p class="answer">“틀린 말은 아니에요. 그렇다고 연애 자체에 부정적인 건 아니고요. 지금 생활이 충분히 재밌어서 굳이 누군가를 만나려고 노력하지 않는 것뿐이에요.”</p>
+<p class="question"><span class="qmark">Q.</span> 주변에서 소개팅을 권하지는 않나요?</p>
+<p class="answer">“누나가 가끔 얘기해요. 친구들도 그렇고. 특히 도하는 제가 연애를 안 하는 걸 본인 일처럼 아쉬워하더라고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 외롭다고 느낄 때는 없나요?</p>
+<p class="answer">“혼자 있는 것과 외로운 건 좀 다르지 않나요? 혼자 보내는 시간도 좋아하고, 보고 싶은 친구들이 있으면 만나면 되니까요.”</p>
+<p class="question"><span class="qmark">Q.</span> 그렇다면 연애할 생각이 전혀 없는 건 아니네요?</p>
+<p class="answer">“그럼요. 좋아하는 사람이 생기면 만나겠죠. 연애를 안 하겠다고 결심한 적은 없어요.”</p>
+<p class="aside">그가 가볍게 웃으며 덧붙였다.</p>
+<p class="answer">“그렇다고 지금 공개적으로 모집하는 건 아닙니다.”</p></article>
+<article class="qa-group" id="interview-9"><h3 class="topic">이상형</h3><p class="question"><span class="qmark">Q.</span> 어떤 사람에게 마음이 가나요?</p>
+<p class="answer">“딱히 정해 놓은 건 없어요. 어떤 사람을 좋아하게 될지 미리 알 수 있는 것도 아니고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 그래도 호감을 느끼는 순간은 있지 않나요?</p>
+<p class="answer">“글쎄요. 사람마다 다르지 않을까요? 처음에는 별다른 인상이 없었는데 자꾸 생각나는 사람이 있을 수도 있고, 별것 아닌 순간에 문득 좋아질 수도 있는 거니까요.”</p>
+<p class="answer">“굳이 공통점을 찾자면, 그 사람을 조금 더 알고 싶어진다는 것 정도겠네요.”</p>
+<p class="question"><span class="qmark">Q.</span> 취향이 비슷한 사람이 좋으신가요?</p>
+<p class="answer">“꼭 그럴 필요는 없어요. 서로 다른 걸 좋아하면 제가 몰랐던 것도 경험해 볼 수 있잖아요. 물론 같이 축구를 보면 더 재밌겠지만.”</p>
+<p class="question"><span class="qmark">Q.</span> 응원하는 팀이 다르다면요?</p>
+<p class="answer">“그건 오히려 좋은데요? 놀릴 거리가 생기잖아요.”</p>
+<p class="aside">그가 장난스럽게 웃었다.</p>
+<p class="answer">“대신 제가 응원하는 팀이 지는 날에는 저도 감수해야겠죠.”</p></article>
+<article class="qa-group" id="interview-10"><h3 class="topic">미래</h3><p class="question"><span class="qmark">Q.</span> 십 년 후에는 어떤 사람이 되어 있고 싶나요?</p>
+<p class="answer">“일단 변호사가 되어 있으면 좋겠네요. 제가 선택한 일이니까 잘하고 싶고, 스스로도 만족할 수 있었으면 좋겠어요.”</p>
+<p class="answer">“그렇다고 일만 하면서 살고 싶지는 않아요. 여전히 운동도 하고, 맛있는 것도 해 먹고, 좋아하는 사람들과 시간을 보내면서 살고 싶어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 그때도 404 멤버들과 함께일까요?</p>
+<p class="answer">“아마 그렇지 않을까요? 지금처럼 자주 만나기는 어렵겠지만요. 서른넷이 돼서도 단톡방에서 서로 놀리고 있을 것 같은데.”</p>
+<p class="question"><span class="qmark">Q.</span> ROOM 404도 그대로 남아 있을까요?</p>
+<p class="answer">“그건 모르겠어요. 각자 생활도 달라질 테고, 언제까지 지금 같은 공간이 필요할지도 모르니까요.”</p>
+<p class="aside">그가 잠시 생각에 잠겼다가 미소를 지었다.</p>
+<p class="answer">“꼭 404호여야 하는 건 아니잖아요. 넷이 모일 곳 하나쯤은 또 생기겠죠.”</p></article></div>
 </section>
-
-<section class="article" id="off-record">
-  <div class="kicker">03 · AFTER THE INTERVIEW</div>
-  <h2>OFF THE RECORD</h2>
-  <p>인터뷰가 끝난 뒤, 조금 더 사적인 질문들.</p>
-  <div class="draft">사적인 문답 8개 삽입 예정</div>
-  <div class="next">
-    <a href="#top">↑ TOP</a>
-    <a href="#ask-jiheon">NEXT · ASK JIHEON →</a>
-  </div>
+<section class="section off-section" id="off-the-record" aria-labelledby="off-heading">
+<header class="section-head"><h2 id="off-heading">OFF THE RECORD</h2><p>인터뷰가 끝난 뒤, 조금 더 사적인 질문들.</p></header>
+<div class="editorial-grid"><article class="qa-group" id="off-1"><p class="question"><span class="qmark">Q.</span> 휴대폰에서 가장 자주 사용하는 앱은?</p>
+<p class="answer">“카카오톡이요. 사용 시간만 보면 공부를 열심히 안 하는 사람처럼 보일 수도 있겠네요.”</p>
+<p class="question"><span class="qmark">Q.</span> 주로 누구와 연락하시는데요?</p>
+<p class="answer">“거의 404 단톡방이죠. 가끔 잠깐 안 보고 있으면 메시지가 백 개 가까이 쌓여 있을 때도 있어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 전부 읽으세요?</p>
+<p class="answer">“아뇨. 중요한 얘기였으면 저한테 전화했겠죠.”</p>
+<p class="aside">잠시 후 휴대폰을 확인한 그가 덧붙였다.</p>
+<p class="answer">“지금도 47개 와 있네요. 별일 없나 봐요.”</p></article>
+<article class="qa-group" id="off-2"><p class="question"><span class="qmark">Q.</span> 친구들 몰래 숨겨두는 간식이 있나요?</p>
+<p class="answer">“숨겨둔다기보다는 이름을 적어 놓는 편이에요. 404 냉장고에 넣어두면 제 입에 들어오기 전에 없어질 때가 있거든요.”</p>
+<p class="question"><span class="qmark">Q.</span> 주로 어떤 간식인데요?</p>
+<p class="answer">“작은 요구르트요. 아시죠? 한 번에 두세 개씩 마시게 되는 거.”</p>
+<p class="question"><span class="qmark">Q.</span> 의외네요.</p>
+<p class="answer">“요구르트 좋아하는 데 나이 제한은 없잖아요.”</p>
+<p class="aside">그가 웃으며 덧붙였다.</p>
+<p class="answer">“얼마 전에는 도하가 제 이름이 적힌 요구르트에 자기 이름을 덧붙여 놨더라고요. 공동 소유라고.”</p>
+<p class="question"><span class="qmark">Q.</span> 그래서 어떻게 하셨어요?</p>
+<p class="answer">“제 이름이 먼저 적혀 있었으니까 제가 다 마셨어요.”</p></article>
+<article class="qa-group" id="off-3"><p class="question"><span class="qmark">Q.</span> 404 멤버 중 단둘이 여행하기 가장 힘들 것 같은 사람은?</p>
+<p class="answer">“도하요. 고민할 필요도 없는데.”</p>
+<p class="question"><span class="qmark">Q.</span> 이유가 뭔가요?</p>
+<p class="answer">“목적지까지 제대로 도착할 수 있을지 모르겠어요. 가는 길에 재밌어 보이는 게 있으면 일단 들르고 보는 애라서.”</p>
+<p class="question"><span class="qmark">Q.</span> 반대로 가장 잘 맞을 것 같은 사람은요?</p>
+<p class="answer">“이현이요. 각자 하고 싶은 게 있으면 따로 다니다가 저녁에 만나서 밥 먹어도 되는 사이거든요.”</p>
+<p class="question"><span class="qmark">Q.</span> 태오 씨는요?</p>
+<p class="answer">“태오랑은 어디를 가든 재밌을 것 같아요. 다만 여행이 끝날 때쯤에는 처음에 왜 거길 가기로 했는지 잊어버릴 수도 있어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 도하 씨와 비슷한 건가요?</p>
+<p class="answer">“조금 달라요. 도하는 계획을 바꾸는 애고, 태오는 애초에 계획에 없던 일을 만들어내는 애거든요.”</p>
+<p class="aside">그가 웃으며 덧붙였다.</p>
+<p class="answer">“신기한 건 저도 어느새 거기에 동참하고 있다는 거예요.”</p>
+<p class="question"><span class="qmark">Q.</span> 결국 네 분이 함께 가는 게 가장 좋겠네요?</p>
+<p class="answer">“그렇죠. 운전도 네 명이 번갈아 할 수 있고.”</p>
+<p class="aside">그가 태연하게 웃었다.</p></article>
+<article class="qa-group" id="off-4"><p class="question"><span class="qmark">Q.</span> 누나가 폭로할 만한 지헌 씨의 흑역사는?</p>
+<p class="answer">“이 인터뷰를 누나도 보나요?”</p>
+<p class="question"><span class="qmark">Q.</span> 아마도요?</p>
+<p class="answer">“그럼 제가 먼저 얘기하는 게 낫겠네요.”</p>
+<p class="aside">그가 잠시 고민하다 입을 열었다.</p>
+<p class="answer">“초등학생 때 누나랑 싸우고 방문에 출입 금지 안내문을 붙인 적이 있어요. 위반 시 벌금 오천 원이라고 적어서.”</p>
+<p class="question"><span class="qmark">Q.</span> 벌금을 받으셨나요?</p>
+<p class="answer">“아뇨. 누나가 그 밑에 무단으로 벌금을 부과할 권한이 없다고 써놨어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 어린 시절부터 법학과에 소질이 있으셨네요.</p>
+<p class="answer">“그렇게 따지면 누나가 법학과에 갔어야죠. 제가 졌으니까.”</p>
+<p class="aside">그가 멋쩍게 웃었다.</p>
+<p class="question"><span class="qmark">Q.</span> 부모님께서는 뭐라고 하셨나요?</p>
+<p class="answer">“아버지한테 얘기했는데 누나 말이 맞다고 하시더라고요. 어머니는 방문에 테이프 자국 남는다고 둘 다 떼라고 하셨고요.”</p>
+<p class="aside">그가 웃으며 고개를 저었다.</p>
+<p class="answer">“결국 저만 손해 봤죠.”</p></article></div><figure class="photo wide-photo off-photo" id="photo-off-record">
+  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/off-record.webp" alt="오프 더 레코드 화보" loading="lazy"> 로 교체 -->
+  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">오프 더 레코드 화보</span></div>
+</figure><div class="editorial-grid"><article class="qa-group" id="off-5"><p class="question"><span class="qmark">Q.</span> 최근 가장 어이없었던 단톡방 메시지는?</p>
+<p class="answer">“태오가 새벽 두 시에 갑자기 넷이 돈을 모아서 무인도를 사자고 했어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 무인도요?</p>
+<p class="answer">“네. 심지어 매물까지 찾아서 보냈어요. 인당 얼마씩 내면 되는지도 계산해 놨고.”</p>
+<p class="question"><span class="qmark">Q.</span> 다른 멤버들의 반응은 어땠나요?</p>
+<p class="answer">“이현이는 거기서 별이 잘 보이겠다고 했고, 도하는 배부터 사야 하는 거 아니냐고 했어요.”</p>
+<p class="question"><span class="qmark">Q.</span> 지헌 씨는 뭐라고 하셨는데요?</p>
+<p class="answer">“전기랑 수도는 어떻게 해결할 거냐고 물었죠.”</p>
+<p class="aside">그가 커피를 한 모금 마시고 말을 이었다.</p>
+<p class="answer">“지금 생각해 보면 저도 제정신은 아니었던 것 같아요. 아무도 사지 말자는 얘기를 안 했거든요.”</p></article>
+<article class="qa-group" id="off-6"><p class="question"><span class="qmark">Q.</span> 하루 동안 다른 404 멤버로 살아야 한다면 누구를 선택할 건가요?</p>
+<p class="answer">“이현이요. 사진을 찍을 때 어떤 생각을 하는지 궁금하거든요. 저랑 같은 풍경을 보고도 전혀 다른 부분에 관심을 가지는 게 신기해요.”</p>
+<p class="question"><span class="qmark">Q.</span> 도하나 태오로 살아보는 건 어떠세요?</p>
+<p class="answer">“도하는 하루 동안 연락을 얼마나 많이 받아야 할지 모르겠고, 태오는 제가 하루 만에 건축 과제를 망쳐 놓을까 봐 좀 그렇네요.”</p>
+<p class="question"><span class="qmark">Q.</span> 반대로 지헌 씨의 하루를 맡기고 싶은 멤버는요?</p>
+<p class="answer">“태오요. 셋 중에 제 전공 책을 가장 오래 펼쳐 놓고 있을 것 같아요.”</p>
+<p class="question"><span class="qmark">Q.</span> 공부를 열심히 할 것 같아서요?</p>
+<p class="answer">“아뇨. 책을 펼쳐 놓고 그 위에 뭔가 그리다가 시간이 다 갈 것 같아서요.”</p>
+<p class="aside">그가 웃으며 덧붙였다.</p>
+<p class="answer">“적어도 제 책을 팔아버리지는 않겠죠. 도하는 중고 거래 시세부터 알아볼 것 같거든요.”</p></article>
+<article class="qa-group" id="off-7"><p class="question"><span class="qmark">Q.</span> 본인의 얼굴이 잘생겼다고 생각하나요?</p>
+<p class="answer">“나쁘지 않다고 생각해요.”</p>
+<p class="question"><span class="qmark">Q.</span> 꽤 솔직하시네요.</p>
+<p class="answer">“여기서 아니라고 하면 그것도 좀 이상하지 않아요?”</p>
+<p class="aside">그가 웃으며 되물었다.</p>
+<p class="question"><span class="qmark">Q.</span> 404 멤버들 중 외모 순위를 매긴다면요?</p>
+<p class="answer">“그건 제가 정할 일이 아닌 것 같은데요. 각자 취향이 다르잖아요.”</p>
+<p class="question"><span class="qmark">Q.</span> 친구들끼리 그런 이야기를 나눈 적은 없나요?</p>
+<p class="answer">“얼마 전에 TV를 보고 있는데 도하가 TV 앞을 가로막고는 ‘야, 쟤보다 내가 훨씬 낫지 않냐?’ 하더라고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 뭐라고 대답하셨어요?</p>
+<p class="answer">“응, 네가 더 잘생겼어. 이제 비켜. TV 안 보여.”</p>
+<p class="aside">그가 당시를 떠올리며 웃었다.</p>
+<p class="answer">“칭찬을 해줘도 성의가 없다고 뭐라 하더라고요.”</p></article>
+<article class="qa-group" id="off-8"><p class="question"><span class="qmark">Q.</span> 좋아하는 사람에게 먼저 연락할 수 있나요?</p>
+<p class="answer">“그럼요. 연락하고 싶으면 하는 거죠.”</p>
+<p class="question"><span class="qmark">Q.</span> 상대방의 연락을 기다리는 편은 아닌가요?</p>
+<p class="answer">“제가 먼저 연락하고 싶은데 굳이 기다릴 이유가 있나요? 누가 먼저 연락했는지가 그렇게 중요한지도 모르겠고요.”</p>
+<p class="question"><span class="qmark">Q.</span> 딱히 용건이 없어도요?</p>
+<p class="answer">“네. 뭐 하는지 궁금할 수도 있고, 같이 밥 먹고 싶을 수도 있잖아요.”</p>
+<p class="question"><span class="qmark">Q.</span> 생각보다 적극적이시네요.</p>
+<p class="answer">“그런가요? 좋아하는 사람한테 연락하는 게 그렇게 대단한 일은 아닌 것 같은데.”</p>
+<p class="aside">에디터가 웃으며 마지막 질문을 건넸다.</p>
+<p class="question"><span class="qmark">Q.</span> 오늘 인터뷰를 읽고 연락을 기다리는 분들이 많아지겠는데요?</p>
+<p class="answer">“잠깐만요. 제 연락처도 같이 실리는 건 아니죠?”</p>
+<p class="aside">그가 짐짓 걱정스러운 표정을 짓다가 웃음을 터뜨렸다.</p></article></div>
 </section>
-
-<section class="article" id="ask-jiheon">
-  <div class="kicker">04 · ANONYMOUS LETTERS</div>
-  <h2>ASK JIHEON</h2>
-  <p>정답은 없지만, 함께 생각해 볼 수는 있으니까.</p>
-  <div class="draft">익명 고민 문답 8개 삽입 예정</div>
-  <div class="next">
-    <a href="#top">↑ BACK TO COVER</a>
-  </div>
+<section class="section ask-section" id="ask-jiheon" aria-labelledby="ask-heading">
+<header class="section-head"><h2 id="ask-heading">ASK JIHEON</h2><p>정답은 없지만, 함께 생각해 볼 수는 있으니까.</p></header>
+<div class="editorial-grid"><article class="qa-group" id="ask-1"><p class="question"><span class="qmark">Q.</span> 좋아하는 사람에게 시험공부를 알려달라고 했는데 정말 공부만 알려줘요. 가능성이 없는 걸까요?</p>
+<p class="answer">“공부를 알려달라고 하셨잖아요.”</p>
+<p class="answer">“다음에는 밥을 먹자고 해보세요. 시험 범위가 아니라 본인에게 관심이 있다는 걸 상대도 알아야죠.”</p></article>
+<article class="qa-group" id="ask-2"><p class="question"><span class="qmark">Q.</span> 친구가 제 냉장고에 있는 음식을 자꾸 먹어요. 손절해야 할까요?</p>
+<p class="answer">“이름부터 적어보세요. 그래도 먹으면 같은 음식을 사 오게 하시고요.”</p>
+<p class="answer">“다만 이름 옆에 자기 이름을 추가하는 유형은 저도 아직 해결 방법을 찾지 못했습니다.”</p></article>
+<article class="qa-group" id="ask-3"><p class="question"><span class="qmark">Q.</span> 짝사랑하는 사람이 꿈에 나왔어요. 운명 아닐까요?</p>
+<p class="answer">“상대방 꿈에도 나왔는지 확인해 보셨어요?”</p>
+<p class="answer">“운명인지는 모르겠지만 많이 좋아하시나 보네요. 꿈에서만 만나기에는 좀 아깝지 않아요?”</p></article>
+<article class="qa-group" id="ask-4"><p class="question"><span class="qmark">Q.</span> 좋아하는 사람이 생겼는데 자존심 때문에 먼저 연락하기 싫어요. 어떡하죠?</p>
+<p class="answer">“자존심을 지키는 게 더 중요한지, 그 사람과 가까워지는 게 더 중요한지 생각해 보세요.”</p>
+<p class="answer">“상대방도 똑같은 생각을 하고 있으면 둘 다 휴대폰만 보고 있겠네요.”</p></article>
+<article class="qa-group" id="ask-5"><p class="question"><span class="qmark">Q.</span> 시험이 일주일 남았는데 공부 빼고 모든 게 재밌어요. 평소에 안 하던 청소까지 했어요.</p>
+<p class="answer">“저도 시험 기간에는 냉장고 정리까지 해요.”</p>
+<p class="answer">“일단 책상에 앉아서 한 페이지라도 읽어보세요. 정 안 되겠으면 저희 집 냉장고도 부탁드리고요.”</p></article>
+<article class="qa-group" id="ask-6"><p class="question"><span class="qmark">Q.</span> 친구들이 저 빼고 만난 걸 알게 됐어요. 서운하면 제가 속 좁은 건가요?</p>
+<p class="answer">“서운할 수 있죠. 그렇다고 친구들이 잘못했다고 단정할 필요도 없고요.”</p>
+<p class="answer">“다음에는 나도 불러 달라고 해보세요. 혼자 이유를 상상하다 보면 실제로는 없었던 일에까지 상처받을 수 있으니까요.”</p></article>
+<article class="qa-group" id="ask-7"><p class="question"><span class="qmark">Q.</span> 좋아하는 사람이 제 인스타그램 스토리를 빠짐없이 봐요. 저한테 관심 있는 걸까요?</p>
+<p class="answer">“저도 도하가 올리는 스토리는 거의 다 봐요. 연애 감정은 없고요.”</p>
+<p class="answer">“스토리 조회 기록보다는 실제로 만났을 때 어떤 사람인지, 나와 어떻게 시간을 보내는지를 보는 게 낫지 않을까요?”</p></article>
+<article class="qa-group" id="ask-8"><p class="question"><span class="qmark">Q.</span> 친구가 볼링에서 한 번 이긴 걸 몇 달째 자랑해요. 어떻게 하면 그만하게 할 수 있을까요?</p>
+<p class="answer">“다시 이기세요. 그게 제일 빠릅니다.”</p>
+<p class="answer">“혹시 류태오면 실명으로 보내도 돼. 어차피 너인 거 알아.”</p></article></div>
 </section>
-
-<footer>
-  BETWEEN CLASSES.<br>
-  SEOYEON UNIVERSITY · ROOM 404
+<footer class="end-nav">
+<span class="footer-brand">BETWEEN CLASSES.</span>
+<a class="back-link" href="#top">BACK TO TOP ↑</a>
 </footer>
-
 </main>
 </body>
 </html>
