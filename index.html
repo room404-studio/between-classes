@@ -194,6 +194,18 @@ footer {
   }
   section.article { padding: 60px 0 80px; }
 }
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.magazine {
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
 </style>
 </head>
 <body>
@@ -314,12 +326,5 @@ footer {
 </footer>
 
 </main>
-<script>
-window.addEventListener('load', function () {
-  setTimeout(function () {
-    window.scrollTo(0, 1);
-  }, 300);
-});
-</script>
 </body>
 </html>
