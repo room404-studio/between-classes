@@ -12,7 +12,7 @@
   --line: #c9c5bb;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: auto; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--paper);
@@ -193,18 +193,6 @@ footer {
     column-gap: 40px;
   }
   section.article { padding: 60px 0 80px; }
-}
-html, body {
-  height: 100%;
-  overflow: hidden;
-}
-
-.magazine {
-  height: 100%;
-  box-sizing: border-box;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
 }
 </style>
 </head>
