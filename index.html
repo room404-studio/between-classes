@@ -60,7 +60,7 @@ p,h1,h2,h3,figure{margin:0}
 .answer{font-size:15px;color:var(--body);line-height:1.85;margin:0 0 9px;letter-spacing:-.015em}
 .answer:last-child{margin-bottom:0}
 .aside{font-size:13px;font-style:italic;line-height:1.75;color:var(--muted);margin:10px 0}
-.wide-photo{aspect-ratio:5/4;margin:30px 0}
+.wide-photo{aspect-ratio:4/5;width:min(100%,520px);margin:30px auto}
 .off-section .qa-group>.question:first-child{font-size:18px}
 .ask-section .editorial-grid{gap:16px}
 .ask-section .qa-group{background:#eeeae1;border:1px solid #dcd8ce;padding:20px}
@@ -95,7 +95,7 @@ p,h1,h2,h3,figure{margin:0}
  .interview-section .editorial-grid{display:block;max-width:740px;margin:0 auto}
  .interview-section .qa-group{margin-bottom:30px}
  .interview-section .qa-group:last-child{margin-bottom:0}
- .wide-photo{aspect-ratio:16/8;max-width:850px;margin:38px auto}
+ .wide-photo{aspect-ratio:4/5;max-width:520px;margin:38px auto}
  .qa-group{padding-bottom:32px}
  .question{font-size:17px}
  .answer{font-size:16px;line-height:1.95}
@@ -134,8 +134,7 @@ p,h1,h2,h3,figure{margin:0}
 <p class="cover-intro">정답을 찾는 공부와 정답이 필요 없는 일상에 관하여.</p>
 </div>
 <figure class="photo cover-photo" id="photo-cover">
-  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/cover.webp" alt="표지 화보" loading="lazy"> 로 교체 -->
-  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">표지 화보</span></div>
+  <img src="표지.png" alt="표지 화보" loading="eager" decoding="async">
 </figure>
 <a class="cover-cta" href="#profile">READ THE STORY <span aria-hidden="true">↓</span></a>
 </section>
@@ -143,8 +142,7 @@ p,h1,h2,h3,figure{margin:0}
 <header class="section-head"><h2 id="profile-heading">PROFILE</h2></header>
 <div class="profile">
 <figure class="photo profile-photo" id="photo-profile">
-  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/profile.webp" alt="프로필 화보" loading="lazy"> 로 교체 -->
-  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">프로필 화보</span></div>
+  <img src="프로필.png" alt="프로필 화보" loading="lazy" decoding="async">
 </figure>
 <div class="profile-text">
 <h3 class="profile-name">서지헌 | 24세</h3>
@@ -182,8 +180,7 @@ p,h1,h2,h3,figure{margin:0}
 <p class="aside">태연한 대답에 에디터가 웃음을 터뜨렸다. 지헌도 멋쩍게 웃으며 말을 이었다.</p>
 <p class="answer">“그날은 그냥 계란 프라이 해 먹었어요. 괜히 계란만 낭비했죠. 그래도 언젠가는 성공해 보려고요. 그런 사소한 재미가 꽤 좋아요.”</p></article></div>
 <figure class="photo wide-photo" id="photo-interview-01">
-  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/interview-01.webp" alt="인터뷰 화보 01" loading="lazy"> 로 교체 -->
-  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">인터뷰 화보 01</span></div>
+  <img src="인터뷰1.png" alt="인터뷰 화보 01" loading="lazy" decoding="async">
 </figure>
 <div class="editorial-grid"><article class="qa-group" id="interview-4"><h3 class="topic">첫인상</h3><p class="question"><span class="qmark">Q.</span> 첫인상과 실제 성격이 다르다는 말을 자주 듣나요?</p>
 <p class="answer">“네. 처음에는 말 걸기 어려웠다는 얘기를 종종 들어요. 화난 줄 알았다는 사람도 있었고요. 그냥 아무 생각 없이 있었는데.”</p>
@@ -228,8 +225,7 @@ p,h1,h2,h3,figure{margin:0}
 <p class="aside">그가 잠시 생각하다 웃었다.</p>
 <p class="answer">“누나한테 몇 번 혼났어요. 자기는 해결책을 구한 게 아니라고. 요즘은 그래서 일단 끝까지 들어보려고 해요. 잘 되는지는 모르겠지만.”</p></article></div>
 <figure class="photo wide-photo" id="photo-interview-02">
-  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/interview-02.webp" alt="인터뷰 화보 02" loading="lazy"> 로 교체 -->
-  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">인터뷰 화보 02</span></div>
+  <img src="인터뷰2.png" alt="인터뷰 화보 02" loading="lazy" decoding="async">
 </figure>
 <div class="editorial-grid"><article class="qa-group" id="interview-8"><h3 class="topic">연애</h3><p class="question"><span class="qmark">Q.</span> 연애에 별로 관심이 없다는 이야기가 사실인가요?</p>
 <p class="answer">“틀린 말은 아니에요. 그렇다고 연애 자체에 부정적인 건 아니고요. 지금 생활이 충분히 재밌어서 굳이 누군가를 만나려고 노력하지 않는 것뿐이에요.”</p>
@@ -312,8 +308,7 @@ p,h1,h2,h3,figure{margin:0}
 <p class="answer">“아버지한테 얘기했는데 누나 말이 맞다고 하시더라고요. 어머니는 방문에 테이프 자국 남는다고 둘 다 떼라고 하셨고요.”</p>
 <p class="aside">그가 웃으며 고개를 저었다.</p>
 <p class="answer">“결국 저만 손해 봤죠.”</p></article></div><figure class="photo wide-photo off-photo" id="photo-off-record">
-  <!-- 화보 등록 시 아래 photo-placeholder div 전체를 <img src="images/off-record.webp" alt="오프 더 레코드 화보" loading="lazy"> 로 교체 -->
-  <div class="photo-placeholder"><span>PHOTO</span><span class="photo-label">오프 더 레코드 화보</span></div>
+  <img src="오프더레코드.png" alt="오프 더 레코드 화보" loading="lazy" decoding="async">
 </figure><div class="editorial-grid"><article class="qa-group" id="off-5"><p class="question"><span class="qmark">Q.</span> 최근 가장 어이없었던 단톡방 메시지는?</p>
 <p class="answer">“태오가 새벽 두 시에 갑자기 넷이 돈을 모아서 무인도를 사자고 했어요.”</p>
 <p class="question"><span class="qmark">Q.</span> 무인도요?</p>
